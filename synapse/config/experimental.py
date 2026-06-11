@@ -384,3 +384,12 @@ class ExperimentalConfig(Config):
         # MSC4536: Additional endpoints for fetching user profiles
         # Tracked in: https://github.com/element-hq/synapse/issues/20471
         self.msc4536_enabled: bool = experimental.get("msc4536_enabled", False)
+
+        # MSC4258: Federated User Search
+        self.msc4258_enabled: bool = experimental.get("msc4258_enabled", False)
+        self.msc4258_federation_search_timeout: int = experimental.get(
+            "msc4258_federation_search_timeout", 2000
+        )
+        self.msc4258_federation_search_max_result: int = experimental.get(
+            "msc4258_federation_search_max_result", 20
+        )
